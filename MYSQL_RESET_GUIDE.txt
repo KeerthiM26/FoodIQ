@@ -1,0 +1,38 @@
+# MySQL Root Password Reset Guide
+# =================================
+
+## Step 1: Stop MySQL Service
+# Run Command Prompt as Administrator and execute:
+# net stop MySQL80
+
+## Step 2: Start MySQL in Safe Mode
+# In the same Administrator Command Prompt, run:
+# "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe" --skip-grant-tables --user=mysql
+
+## Step 3: Reset Password (in a new Command Prompt)
+# Open another Command Prompt as Administrator and run:
+# mysql -u root
+#
+# Then execute these SQL commands:
+# FLUSH PRIVILEGES;
+# ALTER USER 'root'@'localhost' IDENTIFIED BY 'new_password_here';
+# exit;
+
+## Step 4: Stop Safe Mode MySQL
+# Go back to the first Command Prompt and press Ctrl+C to stop mysqld
+
+## Step 5: Start MySQL Service Normally
+# net start MySQL80
+
+## Step 6: Test Connection
+# mysql -u root -p
+# Enter your new password when prompted
+
+## After Reset: Create FoodIQ Database
+# mysql -u root -p -e "
+# CREATE DATABASE IF NOT EXISTS foodiq_db;
+# CREATE USER IF NOT EXISTS 'foodiq_user'@'localhost' IDENTIFIED BY 'foodiq_pass';
+# GRANT ALL PRIVILEGES ON foodiq_db.* TO 'foodiq_user'@'localhost';
+# FLUSH PRIVILEGES;
+# SHOW DATABASES;
+# "
